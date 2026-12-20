@@ -1,6 +1,6 @@
 # k-digest-farm
 
-K0314 · 跨平台指纹 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0314 · 跨平台指纹 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 跨平台稳定 64 位指纹 (FarmHash64 风格)，保证字节序无关确定性与种子隔离，支持分段流式哈希校验并拒绝未知算法编号。
 
@@ -11,7 +11,7 @@ K0314 · 跨平台指纹 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import digest_farm;`：
 
 ```sh
-k add kense-labs/k-digest-farm --version "^0.1.0"
+k add kense-labs/k-digest-farm --version "^0.1.1"
 k lock
 k audit
 ```
