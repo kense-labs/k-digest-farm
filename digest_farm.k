@@ -1,0 +1,34 @@
+namespace digest_farm;
+
+import std;
+import .internal.core;
+
+struct FarmState {
+    acc:       u64 = 0x9ae16a3b2f90404f,
+    total_len: i64 = 0,
+}
+
+fn farm_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    return "unknown_algorithm_id";
+}
+
+fn update(st: FarmState&, chunk: const u8[:]) {
+    st.acc = core::farm_update(st.acc, chunk);
+    st.total_len += chunk.len;
+}
+
+fn finalize(st: FarmState&) -> u64 {
+    return core::fmix64(st.acc ^ (st.total_len as u64));
+}
+
+fn stable_hash(data: const u8[:], alg_id: i64, out_hash: u64&) -> i64 {
+    out_hash = 0;
+    if alg_id != 64 {
+        return 1;
+    }
+    var st = FarmState { .. };
+    update(st, data);
+    out_hash = finalize(st);
+    return 0;
+}
