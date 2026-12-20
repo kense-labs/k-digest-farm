@@ -1,7 +1,7 @@
 namespace digest_farm;
 
 import std;
-import .internal.core;
+import .internal.digest_farm_core;
 
 struct FarmState {
     acc:       u64 = 0x9ae16a3b2f90404f,
@@ -14,12 +14,12 @@ fn farm_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn update(st: FarmState&, chunk: const u8[:]) {
-    st.acc = core::farm_update(st.acc, chunk);
+    st.acc = digest_farm_core::farm_update(st.acc, chunk);
     st.total_len += chunk.len;
 }
 
 fn finalize(st: FarmState&) -> u64 {
-    return core::fmix64(st.acc ^ (st.total_len as u64));
+    return digest_farm_core::fmix64(st.acc ^ (st.total_len as u64));
 }
 
 fn stable_hash(data: const u8[:], alg_id: i64, out_hash: u64&) -> i64 {
