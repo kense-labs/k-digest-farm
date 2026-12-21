@@ -2,6 +2,12 @@
 
 All notable changes to `k-digest-farm` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `hash64`, `hash64_seeded`, `hash32`, `reset`, and `hex_digest` APIs.
+- Optimized `stable_hash` to avoid redundant `FarmState` initialization.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

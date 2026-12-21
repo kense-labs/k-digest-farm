@@ -24,4 +24,14 @@ fn main() {
             idx += 1;
         }
     }
+    let h0 = digest_farm::hash64("abcde");
+    let hs = digest_farm::hash64_seeded("abcde", 42);
+    let h32 = digest_farm::hash32("abcde");
+    var rst = digest_farm::FarmState { .. };
+    digest_farm::update(rst, "xyz");
+    digest_farm::reset(rst);
+    digest_farm::update(rst, "abcde");
+    var hx = str("");
+    let hrc = digest_farm::hex_digest("abcde", 64, hx);
+    law(idx, true, hrc == 0, h0 != 0 && hs != h0 && h32 != 0 && digest_farm::finalize(rst) == h0 && hx.len == 16);
 }

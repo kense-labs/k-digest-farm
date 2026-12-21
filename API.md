@@ -3,8 +3,15 @@
 建议导入名为 `digest_farm`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-stable_hash(input, options) -> Result
-farm_diagnostic(error) -> Diagnostic
+stable_hash(data, alg_id, out_hash) -> i64
+update(st, chunk)
+finalize(st) -> u64
+reset(st)
+hash64(data) -> u64
+hash64_seeded(data, seed) -> u64
+hash32(data) -> u32
+hex_digest(data, alg_id, out) -> i64
+farm_diagnostic(error) -> const u8[:]
 ```
 
 | 契约 | 含义 |
