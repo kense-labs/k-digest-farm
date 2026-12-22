@@ -4,5 +4,12 @@
   "mutant": [
     "if alg_id != 64 {",
     "if alg_id != 64 && alg_id != 32 {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 25,
+    "prefix": 24,
+    "previousFull": 24,
+    "previousSource": "d08c8ee80ac384747d7d0e733e5336ca5a535ac6",
+    "preservedRowsSha256": "daf72acbf50f354cc7fee5422b97ae06991060c1b2748cd664088b8ced8a7510"
+  }
 }
