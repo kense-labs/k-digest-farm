@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d08c8ee80ac384747d7d0e733e5336ca5a535ac6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `90b95855e900210660147d6cebb988d51532cf47`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为跨平台稳定 64 位指纹 (FarmHash64 风格)，保证字节序无关确定性与种子隔离，支持分段流式哈希校验并拒绝未知算法编号。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 6 个，为假的有 18 个。
+- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 7 个，为假的有 18 个。
 - 输入边界为覆盖合法/非法算法编号、空输入、短输入、跨块输入及单字节翻转雪崩校验共 32 组样本。
-- 契约文件 SHA-256 为 `f9d421bad66c5b1421e37450f28bda86880783b3c8300bec3106354740419922`。
+- 契约文件 SHA-256 为 `a90822c87609da13042a10046f00c56eca8ea6bf4587352b8177770412206133`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
-VERDICT: PASS
 states: 49 generated, 25 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=24 Evaluate=24
+VERDICT: PASS
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
 ```
 
